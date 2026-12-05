@@ -1,24 +1,32 @@
 #!/bin/bash
 
-cd ./assets/templates/reports
+set -euo pipefail
+shopt -s nullglob
 
-DIR="$(mktemp -d)"
-trap 'rm -r $DIR' EXIT
+# Paths are relative to the package root, which is where `pnpm exec` runs
+# tailwindcss and where the stdin stylesheet below is resolved from.
+cd "$(dirname "$0")/.."
 
-for FILENAME in *.ejs
+REPORTS_DIR="./assets/templates/reports"
+
+TEMPLATES=("$REPORTS_DIR"/*.ejs)
+if [ ${#TEMPLATES[@]} -eq 0 ]; then
+  echo "No report templates found in $REPORTS_DIR" >&2
+  exit 1
+fi
+
+for FILE in "${TEMPLATES[@]}"
 do
-  TEMPLATE="${FILENAME%.ejs}"
+  TEMPLATE="$(basename "$FILE" .ejs)"
   echo "Building template $TEMPLATE..."
 
-  CONFIG_FILE="$DIR/tailwind.config.${TEMPLATE}.css"
-  INPUT_FILES=("$CONFIG_FILE")
-  printf '@import "tailwindcss" source(none);\n@source "%s";\n' "./$FILENAME" > "$CONFIG_FILE"
+  STYLESHEET="$(printf '@import "tailwindcss" source(none);\n@source "%s";\n' "$FILE")"
 
-  find . -iname "${TEMPLATE}.*" -iname "*.css" ! -iname "*.tailwind.css" -print0 | while IFS= read -r -d '' LINE; do
-    echo "  Including CSS file $LINE..."
-    printf '@import "%s";\n' "$LINE" >> "$CONFIG_FILE"
+  for CSS_FILE in "$REPORTS_DIR/$TEMPLATE".css "$REPORTS_DIR/$TEMPLATE".*.css; do
+    [[ -f "$CSS_FILE" && "$CSS_FILE" != *.tailwind.css ]] || continue
+    echo "  Including CSS file $CSS_FILE..."
+    STYLESHEET+="$(printf '\n@import "%s";' "$CSS_FILE")"
   done
 
-  pnpx @tailwindcss/cli ${INPUT_FILES[@]/#/ -i } -o "${TEMPLATE}.tailwind.css" 2> /dev/null
-  rm "$CONFIG_FILE"
+  printf '%s\n' "$STYLESHEET" | pnpm exec tailwindcss -i - -o "$REPORTS_DIR/${TEMPLATE}.tailwind.css"
 done
