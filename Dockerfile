@@ -46,7 +46,7 @@ RUN apk add --no-cache --virtual .build-deps \
   pango \
   giflib
 
-ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD true
+ENV PUPPETEER_SKIP_DOWNLOAD true
 ENV PUPPETEER_EXECUTABLE_PATH /usr/bin/chromium-browser
 
 FROM alpine-node-base AS production-backend

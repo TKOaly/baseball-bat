@@ -102,7 +102,8 @@ export default createModule({
 
       try {
         await page.setContent(source, {
-          waitUntil: ['domcontentloaded', 'load', 'networkidle0'],
+          // `load` also waits for the scripts and images of the template.
+          waitUntil: 'load',
         });
 
         await page.addStyleTag({
@@ -119,7 +120,7 @@ export default createModule({
           landscape: true,
         });
 
-        return pdf;
+        return Buffer.from(pdf);
       } finally {
         await page.close();
         pageCounter--;

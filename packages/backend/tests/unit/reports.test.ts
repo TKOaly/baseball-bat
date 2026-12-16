@@ -3,7 +3,7 @@ import setup from './setup';
 import * as defs from '@/modules/reports/definitions';
 import { createPayerProfileFromEmailIdentity } from '@/modules/payers/definitions';
 import assert from 'assert';
-import parsePdf from 'pdf-parse';
+import { PDFParse } from 'pdf-parse';
 import { EventOf } from '@/bus';
 
 setup('Reports service', ({ test }) => {
@@ -42,9 +42,9 @@ setup('Reports service', ({ test }) => {
     const response = await fetch(url);
     const content = await response.blob();
 
-    const { text: pdf } = await parsePdf(
-      Buffer.from(await content.arrayBuffer()),
-    );
+    const parser = new PDFParse({ data: await content.arrayBuffer() });
+    const { text: pdf } = await parser.getText();
+    await parser.destroy();
 
     assert.ok(pdf.includes('Test: TESTVALUE'));
   });
