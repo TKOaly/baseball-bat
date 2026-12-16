@@ -15,7 +15,6 @@
     "io-ts": "catalog:",
     "io-ts-types": "catalog:",
     "jsbarcode": "catalog:",
-    "monocle-ts": "catalog:",
     "xml2js": "catalog:",
     "xml2js-xpath": "catalog:"
   },

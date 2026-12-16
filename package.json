@@ -4,15 +4,10 @@
     "start:dev": "pnpm run --parallel --stream --recursive start:dev"
   },
   "devDependencies": {
-    "buffer": "^6.0.3",
     "dotenv": "catalog:",
     "husky": "catalog:",
     "prettier": "catalog:",
-    "prettier-plugin-tailwindcss": "^0.5.14",
-    "process": "^0.11.10",
-    "stream-browserify": "catalog:",
-    "string_decoder": "catalog:",
-    "timers-browserify": "catalog:"
+    "prettier-plugin-tailwindcss": "^0.5.14"
   },
   "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
 }
