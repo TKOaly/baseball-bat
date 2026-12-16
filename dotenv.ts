@@ -14,4 +14,4 @@ const resolveRoot = (dir: string) => {
 
 const root = resolveRoot(__dirname);
 
-dotenv.config({ path: path.join(root, '.env') });
+dotenv.config({ path: path.join(root, '.env'), quiet: true });

@@ -4,7 +4,7 @@ import assert from 'assert';
 import * as dotenv from 'dotenv';
 import { IssuerMetadata } from 'openid-client';
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 interface IConfig {
   dbUrl: string;
