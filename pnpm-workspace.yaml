@@ -1,6 +1,24 @@
 packages:
   - packages/**
 
+# Don't install versions published less than 3 days ago.
+minimumReleaseAge: 4320
+
+overrides:
+  '@types/react': 'catalog:'
+
+# Packages allowed to run install scripts. canvas downloads its native build,
+# puppeteer its browser.
+allowBuilds:
+  '@parcel/watcher': false
+  canvas: true
+  core-js: false
+  cpu-features: false
+  esbuild: true
+  protobufjs: false
+  puppeteer: true
+  ssh2: false
+
 # Versions shared by several workspace packages, or by packages that must move together.
 catalog:
   '@floating-ui/react': '^0.26.28'
