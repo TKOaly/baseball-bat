@@ -126,6 +126,8 @@ const serializeError = (err: unknown) => {
         : config?.url,
     );
     result.statusCode = response?.status;
+    // Newer axios versions also set `status`, which duplicates `statusCode`.
+    delete result.status;
   }
 
   return result;

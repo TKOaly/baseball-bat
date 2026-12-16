@@ -15,7 +15,7 @@ export const Stepper: React.FC<Props> = ({
   };
 
   return (
-    <div className="max-w-80 relative mx-auto mb-10 flex items-center justify-between">
+    <div className="relative mx-auto mb-10 flex max-w-80 items-center justify-between">
       <div className="absolute left-1.5 right-1.5 top-1.5 h-1 bg-gray-300 transition">
         <div
           className="absolute left-1.5 h-1 bg-blue-500 transition-all"

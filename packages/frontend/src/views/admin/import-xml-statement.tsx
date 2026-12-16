@@ -244,7 +244,7 @@ export const ImportXMLStatement = () => {
           <div className="h-1.5 w-20 overflow-hidden rounded-full bg-gray-200">
             <div
               className="h-full bg-blue-400"
-              style={{ width: `${(job?.progress * 100 ?? 0).toFixed()}%` }}
+              style={{ width: `${(job.progress * 100).toFixed()}%` }}
             />
           </div>
         )}

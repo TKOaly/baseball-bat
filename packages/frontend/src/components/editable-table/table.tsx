@@ -11,9 +11,7 @@ import { ColumnDefaultHeader, ColumnHeader } from './header';
 import { DataRow } from './row';
 
 export type ValidationResult =
-  | { type: Omit<AnnotationType, 'loading'>; message: string }
-  | string
-  | null;
+  { type: Omit<AnnotationType, 'loading'>; message: string } | string | null;
 
 export type ColumnType = {
   key: string;
@@ -92,60 +90,56 @@ export const EditableTableInner = forwardRef((props: Props, ref) => {
       payload: {},
     });
 
-  useImperativeHandle(
-    ref,
-    (): TableRef => {
-      return {
-        getRow: (key: string) => createRowHandle(state, dispatch, key),
-        setData: (data: string[][]) => {
-          dispatch({
-            type: 'CLEAR_CELLS',
-            payload: undefined as void,
-          });
+  useImperativeHandle(ref, (): TableRef => {
+    return {
+      getRow: (key: string) => createRowHandle(state, dispatch, key),
+      setData: (data: string[][]) => {
+        dispatch({
+          type: 'CLEAR_CELLS',
+          payload: undefined as void,
+        });
 
-          data
-            .flatMap((row, i) =>
-              row.map((cell, j) => [i, j, cell] as [number, number, string]),
-            )
-            .forEach(([row, column, value]) =>
-              dispatch({
-                type: 'SET_CELL_VALUE',
-                payload: { row, column, value },
-              }),
-            );
-        },
-        getRowIterator: () => {
-          const iterator = {
-            rows: [...state.data.keys()],
+        data
+          .flatMap((row, i) =>
+            row.map((cell, j) => [i, j, cell] as [number, number, string]),
+          )
+          .forEach(([row, column, value]) =>
+            dispatch({
+              type: 'SET_CELL_VALUE',
+              payload: { row, column, value },
+            }),
+          );
+      },
+      getRowIterator: () => {
+        const iterator = {
+          rows: [...state.data.keys()],
 
-            index: 0,
+          index: 0,
 
-            next(): IteratorResult<RowHandle> {
-              const i = this.index;
+          next(): IteratorResult<RowHandle> {
+            const i = this.index;
 
-              if (i >= this.rows.length) {
-                return { done: true, value: undefined };
-              }
+            if (i >= this.rows.length) {
+              return { done: true, value: undefined };
+            }
 
-              this.index += 1;
+            this.index += 1;
 
-              return {
-                done: false,
-                value: createRowHandle(state, dispatch, this.rows[i]),
-              };
-            },
+            return {
+              done: false,
+              value: createRowHandle(state, dispatch, this.rows[i]),
+            };
+          },
 
-            [Symbol.iterator]() {
-              return this;
-            },
-          };
+          [Symbol.iterator]() {
+            return this;
+          },
+        };
 
-          return iterator;
-        },
-      };
-    },
-    [],
-  );
+        return iterator;
+      },
+    };
+  }, []);
 
   const setContentFromCsv = async (data: string) => {
     let parsed: string[][];

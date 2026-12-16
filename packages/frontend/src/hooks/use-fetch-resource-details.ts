@@ -163,14 +163,15 @@ const selectResourceDetails = createSelector(
         ]);
       }
     } else if (type === 'bank-statement') {
-      const statement = statementsApi.endpoints.getBankStatement.select(id)(state);
+      const statement =
+        statementsApi.endpoints.getBankStatement.select(id)(state);
 
       if (!statement.data) {
         return null;
       }
 
       name = statement.data.id;
-      value = statement.data
+      value = statement.data;
 
       details.push([
         'Bank account',
@@ -178,15 +179,24 @@ const selectResourceDetails = createSelector(
       ]);
       details.push([
         'Starting',
-        { type: 'text', value: format(statement.data.openingBalance.date, 'dd.MM.yyyy') },
+        {
+          type: 'text',
+          value: format(statement.data.openingBalance.date, 'dd.MM.yyyy'),
+        },
       ]);
       details.push([
         'Starting',
-        { type: 'text', value: format(statement.data.closingBalance.date, 'dd.MM.yyyy') },
+        {
+          type: 'text',
+          value: format(statement.data.closingBalance.date, 'dd.MM.yyyy'),
+        },
       ]);
       details.push([
         'Generated at',
-        { type: 'text', value: format(statement.data.generatedAt, 'dd.MM.yyyy') },
+        {
+          type: 'text',
+          value: format(statement.data.generatedAt, 'dd.MM.yyyy'),
+        },
       ]);
     } else {
       return null;

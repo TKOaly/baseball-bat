@@ -288,7 +288,8 @@ const TableRow = <R extends Row>({
         data-row={rowIndex}
         className="row contents"
         onClick={() => (
-          onRowClick && onRowClick(data), toggleRowExpanded(data.key)
+          onRowClick && onRowClick(data),
+          toggleRowExpanded(data.key)
         )}
       >
         {selectable && (

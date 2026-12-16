@@ -114,7 +114,7 @@ export const NewPayment = ({
           </div>
           <ChevronRight className="mx-3 h-8 w-8 rounded-full text-gray-400 hover:bg-gray-200" />
         </div>
-        
+
         <div
           role="button"
           data-testid="stripe-button"

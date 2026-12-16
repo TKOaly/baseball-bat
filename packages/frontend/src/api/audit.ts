@@ -6,7 +6,7 @@ const auditApi = rtkApi.injectEndpoints({
   endpoints: builder => ({
     getAuditEvents: createPaginatedQuery<AuditEvent>()(builder, {
       query: () => '/audit/events',
-      id: (r) => r.entryId,
+      id: r => r.entryId,
     }),
   }),
 });
