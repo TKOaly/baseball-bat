@@ -1,8 +1,8 @@
-FROM node:18.20 AS base
+FROM node:26.15 AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+RUN npm install --global corepack@0.37.0 && corepack enable
 
 FROM base AS builder
 
@@ -26,7 +26,7 @@ ENV VITE_APP_URL ${APP_URL}
 
 RUN pnpm --filter @bbat/frontend... run build
 
-FROM node:18.17-alpine AS alpine-node-base
+FROM node:26.15-alpine AS alpine-node-base
 
 RUN apk update && apk add chromium
 
@@ -51,11 +51,7 @@ ENV PUPPETEER_EXECUTABLE_PATH /usr/bin/chromium-browser
 
 FROM alpine-node-base AS production-backend
 
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
 ENV ASSET_PATH /app/assets
-
-RUN corepack enable
 
 COPY --from=backend-builder /prod /app
 RUN mv /app/build/src /app/src
@@ -63,7 +59,7 @@ COPY --from=backend-builder /prod/node_modules /app/node_modules
 
 WORKDIR /app
 
-CMD ["yarn", "start"]
+CMD ["npm", "start"]
 
 FROM alpine-node-base AS development
 
@@ -72,7 +68,7 @@ ENV PATH="$PNPM_HOME:$PATH"
 ENV ASSET_PATH /usr/src/app/packages/backend/assets
 
 RUN apk add bash
-RUN corepack enable
+RUN npm install --global corepack@0.37.0 && corepack enable
 
 WORKDIR /usr/src/app
 COPY . /usr/src/app

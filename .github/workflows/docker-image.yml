@@ -13,7 +13,7 @@ jobs:
   test-unit:
     name: Run unit tests
     runs-on: ubuntu-latest
-    container: node:20.20.2
+    container: node:26.15.0
 
     strategy:
       fail-fast: false
@@ -28,7 +28,7 @@ jobs:
         run: apt update && apt install -y libx11-xcb1 libxcomposite1 libxcursor1 libxdamage1 libxi-dev libxtst-dev libnss3 libcups2 libxss1 libxrandr2 libasound2 libatk1.0-0 libatk-bridge2.0-0 libpangocairo-1.0-0 libgtk-3-0 libgbm1
 
       - name: Enable corepack
-        run: corepack enable
+        run: npm install --global corepack@0.37.0 && corepack enable
 
       - name: Install Yarn dependencies
         run: pnpm install --filter=@bbat/backend... --frozen-lockfile
@@ -63,7 +63,7 @@ jobs:
   test-e2e:
     name: Run E2E tests
     runs-on: ubuntu-latest
-    container: node:20.20.2
+    container: node:26.15.0
 
     strategy:
       fail-fast: false
@@ -78,7 +78,7 @@ jobs:
         run: apt update && apt install -y libx11-xcb1 libxcomposite1 libxcursor1 libxdamage1 libxi-dev libxtst-dev libnss3 libcups2 libxss1 libxrandr2 libasound2 libatk1.0-0 libatk-bridge2.0-0 libpangocairo-1.0-0 libgtk-3-0 libgbm1
 
       - name: Enable corepack
-        run: corepack enable
+        run: npm install --global corepack@0.37.0 && corepack enable
 
       - name: Install Yarn dependencies
         run: pnpm install --frozen-lockfile
