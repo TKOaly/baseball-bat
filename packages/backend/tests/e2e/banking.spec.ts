@@ -76,8 +76,7 @@ test('uploading bank statement', async ({ page, bbat }) => {
     page
       .getByRole('row')
       .filter({ has: page.getByText(header) })
-      .getByRole('cell')
-      .nth(1);
+      .getByRole('cell');
 
   await expect(getByHeader('Account')).toHaveText(IBAN);
   await expect(getByHeader('Transactions')).toHaveText('1');
