@@ -156,3 +156,7 @@ cdk.out
 # Cypress
 cypress/screenshots
 cypress/videos
+
+# Storybook and Playwright output
+storybook-static
+test-results

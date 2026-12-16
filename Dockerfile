@@ -6,13 +6,14 @@ RUN npm install --global corepack@0.37.0 && corepack enable
 
 FROM base AS builder
 
+# Production uses the Chromium of the Alpine image.
+ENV PUPPETEER_SKIP_DOWNLOAD="true"
+
 COPY . /usr/src/app
 WORKDIR /usr/src/app
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 FROM builder AS backend-builder
-
-ENV PUPPETEER_SKIP_DOWNLOAD="true"
 
 WORKDIR /usr/src/app/packages/backend
 
