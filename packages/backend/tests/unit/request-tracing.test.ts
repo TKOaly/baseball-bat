@@ -6,6 +6,7 @@ import { AddressInfo } from 'node:net';
 import { Server } from 'node:http';
 import { Writable } from 'node:stream';
 import express from 'express';
+import axios from 'axios';
 import { createLogger } from '@/logger';
 import { errorLogging, requestTracing } from '@/middleware/request-tracing';
 
@@ -39,6 +40,10 @@ app
   })
   .get('/api/fail', () => {
     throw new Error('kaboom');
+  })
+  .get('/api/upstream', async (_req, _res, next) => {
+    // Axios errors carry the status of the upstream response.
+    await axios.get(`${base}/api/missing`).catch(next);
   })
   .use(errorLogging(logger));
 
@@ -104,6 +109,17 @@ describe('request tracing', () => {
     assert.equal(error.level, 'error');
     assert.equal(error.err.message, 'kaboom');
     assert.equal(completion().level, 'error');
+  });
+
+  test('responds 500 when a request to another service fails', async () => {
+    assert.equal(await request('/api/upstream'), 500);
+
+    const error = lines.find(
+      line => line.msg === 'Unhandled error while handling request',
+    );
+
+    assert.equal(error.level, 'error');
+    assert.equal(error.res.statusCode, 500);
   });
 
   test('keeps the status of client errors, without logging the body', async () => {
