@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [banking, debts, payers, payments, reports, stripe]
+        suite: [banking, debts, logger, payers, payments, reports, request-tracing, stripe]
 
     steps:
       - name: Checkout repository
