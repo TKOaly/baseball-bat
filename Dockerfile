@@ -54,13 +54,17 @@ FROM alpine-node-base AS production-backend
 
 ENV ASSET_PATH /app/assets
 
+# Node 26 images no longer ship Yarn, but the deployment's migration
+# initContainer runs `yarn migrate`.
+RUN npm install --global yarn@1.22.22
+
 COPY --from=backend-builder /prod /app
 RUN mv /app/build/src /app/src
 COPY --from=backend-builder /prod/node_modules /app/node_modules
 
 WORKDIR /app
 
-CMD ["npm", "start"]
+CMD ["yarn", "start"]
 
 FROM alpine-node-base AS development
 
