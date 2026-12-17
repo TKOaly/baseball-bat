@@ -38,10 +38,12 @@ This service depends on the following other TKO-äly services, so go and setup t
 
 To set up the development environment do the following:
 
+ - Install the Node.js version in `.nvmrc`, then pnpm with `npm install --global corepack && corepack enable` (Node.js 25 and later no longer include Corepack)
+ - Run `pnpm install --frozen-lockfile` to install the dependencies
  - Copy the `.env.example` file to `.env` and populate the environment variables according to the comments in the file.
  - Run `docker-compose up -d` to start up the containers
- - Run `npx node-pg-migrate -d POSTGRES_CONNECTION_STRING up` to run the database migrations
- - Run `yarn start:dev` to start the development server
+ - Run `pnpm --filter @bbat/backend exec node-pg-migrate -d POSTGRES_CONNECTION_STRING up --envPath ../../.env` to run the database migrations
+ - Run `pnpm start:dev` to start the development server
 
 ### Common TKO-äly Development Environment
 
