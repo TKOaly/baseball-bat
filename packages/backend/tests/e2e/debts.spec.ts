@@ -633,6 +633,12 @@ test.describe('CSV import', () => {
 
     await page.getByRole('button', { name: 'Interpret as headers' }).click();
 
+    // The table is filled asynchronously. Before that, its only column is an
+    // empty placeholder that also shows "No type".
+    await expect(
+      page.getByRole('columnheader', { name: 'Title' }),
+    ).toBeVisible();
+
     await page.getByText('No type').nth(0).click();
     await page.getByRole('menuitem', { name: 'Custom component...' }).click();
 
@@ -641,12 +647,22 @@ test.describe('CSV import', () => {
     await dialog.getByLabel('Amount').fill('2');
     await dialog.getByRole('button', { name: 'Create' }).click();
 
+    // The column type is applied asynchronously. Until then, the first
+    // "No type" header is still the Discount column.
+    await expect(
+      page.getByRole('columnheader', { name: 'Component: Discount' }),
+    ).toBeVisible();
+
     await page.getByText('No type').nth(0).click();
     await page.getByRole('menuitem', { name: 'Custom component...' }).click();
 
     await dialog.getByPlaceholder('Component name').fill('Surcharge');
     await dialog.getByLabel('Amount').fill('10');
     await dialog.getByRole('button', { name: 'Create' }).click();
+
+    await expect(
+      page.getByRole('columnheader', { name: 'Component: Surcharge' }),
+    ).toBeVisible();
 
     await page.getByRole('button', { name: 'Create Debts' }).click();
 
