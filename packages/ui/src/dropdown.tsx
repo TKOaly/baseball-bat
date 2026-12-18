@@ -236,8 +236,8 @@ const DropdownComponent = forwardRef<
             {...getReferenceProps(parent.getItemProps(props))}
           >
             {value
-              ? [...itemsRef.current.values()].find(i => i.value === value)
-                  ?.label ?? label
+              ? ([...itemsRef.current.values()].find(i => i.value === value)
+                  ?.label ?? label)
               : label}
             {showArrow && (
               <ExpandIcon

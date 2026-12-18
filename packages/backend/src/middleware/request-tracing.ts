@@ -1,4 +1,5 @@
 import { ErrorRequestHandler, RequestHandler } from 'express';
+import { isAxiosError } from 'axios';
 import opentelemetry from '@opentelemetry/api';
 import {
   ATTR_HTTP_ROUTE,
@@ -102,12 +103,15 @@ export const requestTracing =
  * Final error handler. Replaces Express's default one, which writes plain
  * text stack traces to stderr, and keeps its status code handling: errors
  * carrying a 4xx or 5xx status (e.g. malformed JSON bodies) keep it, anything
- * else is a 500.
+ * else is a 500. Failed requests to other services are a 500 too: their
+ * status is about our request to them, not the client's request to us.
  */
 export const errorLogging =
   (logger: Logger): ErrorRequestHandler =>
   (err, req, res, _next) => {
-    const errStatus = err?.status ?? err?.statusCode;
+    const errStatus = isAxiosError(err)
+      ? undefined
+      : (err?.status ?? err?.statusCode);
     const status =
       typeof errStatus === 'number' && errStatus >= 400 && errStatus < 600
         ? errStatus

@@ -178,7 +178,7 @@ const factory: RouterFactory = route => {
           flow(
             ({ payments }) => payments,
             A.match(
-              () => ({}),
+              (): Record<string, Payment> => ({}),
               flow(
                 NA.concatAll(A.getSemigroup()),
                 NA.groupBy(p => p.id),

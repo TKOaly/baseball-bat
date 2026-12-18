@@ -1,2 +1,89 @@
 packages:
   - packages/**
+
+# Don't install versions published less than 3 days ago.
+minimumReleaseAge: 4320
+
+overrides:
+  '@types/react': 'catalog:'
+
+# Packages allowed to run install scripts. canvas downloads its native build,
+# puppeteer its browser.
+allowBuilds:
+  '@parcel/watcher': false
+  canvas: true
+  core-js: false
+  cpu-features: false
+  esbuild: true
+  protobufjs: false
+  puppeteer: true
+  ssh2: false
+
+# Versions shared by several workspace packages, or by packages that must move together.
+catalog:
+  '@floating-ui/react': '^0.26.28'
+  '@opentelemetry/api': '~1.9.0'
+  '@opentelemetry/exporter-trace-otlp-http': '^0.53.0'
+  '@opentelemetry/instrumentation-pino': '~0.42.0'
+  '@opentelemetry/resources': '^1.30.1'
+  '@opentelemetry/sdk-node': '^0.53.0'
+  '@opentelemetry/semantic-conventions': '~1.28.0'
+  '@playwright/test': '^1.66.0'
+  '@rollup/plugin-node-resolve': '^15.3.1'
+  '@rollup/plugin-typescript': '^11.1.6'
+  '@storybook/addon-essentials': '^7.6.24'
+  '@storybook/addon-interactions': '^7.6.24'
+  '@storybook/addon-links': '^7.6.24'
+  '@storybook/blocks': '^7.6.24'
+  '@storybook/react': '^7.6.24'
+  '@storybook/react-vite': '^7.6.24'
+  '@testcontainers/postgresql': '^10.28.0'
+  '@types/react': '18.2.37'
+  '@types/react-dom': '^18.3.7'
+  '@types/styled-components': '^5.1.36'
+  '@types/xml2js': '^0.4.14'
+  '@typescript-eslint/eslint-plugin': '^7.18.0'
+  '@typescript-eslint/parser': '^7.18.0'
+  canvas: '^3.2.5'
+  class-variance-authority: '^0.7.1'
+  date-fns: '^3.6.0'
+  dotenv: '^18.0.10'
+  eslint: '^8.57.1'
+  eslint-plugin-react-hooks: '^4.6.2'
+  eslint-plugin-react-refresh: '^0.4.26'
+  finnish-bank-utils: 'git+https://github.com/vkomulai/finnish-bank-utils.git#b660a75'
+  formik: '^2.4.9'
+  fp-ts: '^2.16.11'
+  husky: '^9.1.7'
+  i18next: '^23.16.8'
+  immer: '^10.2.0'
+  io-ts: '^2.2.22'
+  io-ts-types: '^0.5.19'
+  jsbarcode: '^3.12.3'
+  lint-staged: '^15.5.2'
+  mjml: '^4.18.0'
+  monocle-ts: '^2.3.13'
+  papaparse: '^5.7.1'
+  playwright: '^1.66.0'
+  prettier: '^3.10.2'
+  react: '^18.3.1'
+  react-dom: '^18.3.1'
+  react-feather: '^2.0.10'
+  remeda: '^1.61.0'
+  rollup: '^4.71.0'
+  storybook: '^7.6.24'
+  styled-components: '^6.7.0'
+  tailwind-merge: '^2.6.2'
+  tailwindcss: '^3.4.19'
+  testcontainers: '^10.28.0'
+  typescript: '^5.9.3'
+  uid: '^2.0.2'
+  uuid: '^14.0.3'
+  vite: '^5.4.21'
+  xml2js: '^0.6.2'
+  xml2js-xpath: '^0.13.0'
+
+catalogs:
+  tailwind4:
+    '@tailwindcss/cli': '^4.3.5'
+    tailwindcss: '^4.3.5'

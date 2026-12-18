@@ -34,6 +34,8 @@ const helmetConfig: HelmetOptions = {
     },
   },
   crossOriginEmbedderPolicy: false,
+  // Helmet 9 defaults to a max-age of a year. Keep the 180 days of Helmet 7.
+  strictTransportSecurity: { maxAge: 15552000, includeSubDomains: true },
 };
 
 export default async (deps: ApiDeps & ModuleDeps) => {

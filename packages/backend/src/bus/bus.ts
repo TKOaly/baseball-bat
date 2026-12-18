@@ -185,8 +185,10 @@ export type ProcedureHandler<PT extends ProcedureType, C> = (
   bus: ExecutionContext<C>,
 ) => Promise<ResponseOf<PT>>;
 
-interface ProcedureHandlerWithOriginal<PT extends ProcedureType, C>
-  extends ProcedureHandler<PT, C> {
+interface ProcedureHandlerWithOriginal<
+  PT extends ProcedureType,
+  C,
+> extends ProcedureHandler<PT, C> {
   original: ProcedureHandler<PT, C>;
 }
 
