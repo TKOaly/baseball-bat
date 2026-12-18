@@ -1,4 +1,4 @@
-FROM node:26.15 AS base
+FROM node:26.15.1 AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
@@ -27,7 +27,7 @@ ENV VITE_APP_URL ${APP_URL}
 
 RUN pnpm --filter @bbat/frontend... run build
 
-FROM node:26.15-alpine AS alpine-node-base
+FROM node:26.15.1-alpine AS alpine-node-base
 
 RUN apk update && apk add chromium
 
